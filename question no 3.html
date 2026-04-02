@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Student Form</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+    input[type="text"], input[type="number"] {
+        padding: 5px;
+        margin: 5px 0;
+    }
+    button {
+        padding: 5px 10px;
+        margin-top: 10px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background-color: #f2f2f2;
+    }
+</style>
+<body>
+<h2>Student Form</h2>
+
+Name: <input type="text" id="name"><br><br>
+Age: <input type="number" id="age"><br><br>
+Course: <input type="text" id="course"><br><br>
+
+<button onclick="addStudent()">Add / Update</button>
+
+<br><br>
+
+<table border="1" id="table">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Course</th>
+        <th>Actions</th>
+    </tr>
+</table>
+
+<script>
+var selectedRow = null;
+
+// ADD STUDENT
+function addStudent() {
+
+    var name = document.getElementById("name").value;
+    var age = document.getElementById("age").value;
+    var course = document.getElementById("course").value;
+
+    var table = document.getElementById("table");
+
+    // UPDATE
+    if (selectedRow != null) {
+        selectedRow.cells[0].innerHTML = name;
+        selectedRow.cells[1].innerHTML = age;
+        selectedRow.cells[2].innerHTML = course;
+        selectedRow = null;
+    }
+    // ADD NEW
+    else {
+        var row = table.insertRow();
+
+        row.insertCell(0).innerHTML = name;
+        row.insertCell(1).innerHTML = age;
+        row.insertCell(2).innerHTML = course;
+        row.insertCell(3).innerHTML =
+            "<button onclick='editRow(this)'>Edit</button> " +
+            "<button onclick='deleteRow(this)'>Delete</button>";
+    }
+
+    // CLEAR INPUTS
+    document.getElementById("name").value = "";
+    document.getElementById("age").value = "";
+    document.getElementById("course").value = "";
+}
+
+// DELETE
+function deleteRow(btn) {
+    var row = btn.parentNode.parentNode;
+    row.parentNode.removeChild(row);
+}
+
+// EDIT
+function editRow(btn) {
+    selectedRow = btn.parentNode.parentNode;
+
+    document.getElementById("name").value = selectedRow.cells[0].innerHTML;
+    document.getElementById("age").value = selectedRow.cells[1].innerHTML;
+    document.getElementById("course").value = selectedRow.cells[2].innerHTML;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        width: 300px;
+        
+    }
+    label {
+        display: inline-block;
+        width: 100px;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+        width: 200px;
+        padding: 5px;
+    }
+    input[type="submit"] {
+        margin-top: 10px;
+        padding: 5px 10px;
+    }
+    form {
+        border: 1px solid #ccc;
+        padding: 20px;
+        border-radius: 5px;
+        justify-content: center;
+        display: inline-block;
+    }
+    
+    
+</style>
+
+<body>
+<h1>Question No 1</h1>
+<!-- Create a signup form and display form data in your web
+page on submission. -->
+<form id = "signupform">
+    <label for="name">Name:</label>
+    <input type = "text" id="name" name="name" required>
+    <br><br>
+    <label for="email">Email:</label>
+    <input type = "email" id="email" name="email" required>
+    <br><br>
+    <label for="password">Password:</label>
+    <input type = "password" id="password" name="password" required>
+    <br><br>
+    <input type = "submit" value="Sign Up">
+    <p id="output"></p>
+</form>
+<script>
+    document.getElementById("signupform").addEventListener("submit", function(event) {
+        event.preventDefault();
+        document.getElementById("output").innerHTML = "Name: " + document.getElementById("name").value + "<br>" +
+            "Email: " + document.getElementById("email").value + "<br>" +
+            "Password: " + document.getElementById("password").value;
+    });
+</script>
+</body>
+</html>
